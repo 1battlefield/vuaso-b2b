@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Chưa có ảnh nông sản">
+<title>Chưa có ảnh nông sản</title>
+<rect width="400" height="300" fill="#e9f2e4"/>
+<circle cx="330" cy="40" r="90" fill="#d6e8cf" opacity=".7"/>
+<circle cx="40" cy="270" r="70" fill="#d6e8cf" opacity=".6"/>
+<ellipse cx="200" cy="252" rx="150" ry="16" fill="#000" opacity=".08"/>
+<rect x="120" y="120" width="160" height="110" rx="8" fill="#cfe0c8"/><path d="M120 150 h160 M120 185 h160 M160 120 v110 M240 120 v110" stroke="#b4cbab" stroke-width="5"/><circle cx="165" cy="105" r="22" fill="#8cc06c"/><circle cx="205" cy="98" r="26" fill="#e2563c"/><circle cx="242" cy="108" r="20" fill="#f2b632"/>
+</svg>

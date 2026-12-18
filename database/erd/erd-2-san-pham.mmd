@@ -1,0 +1,113 @@
+---
+title: "Nhóm 2. Danh mục, nông sản và nguồn cung · nét đứt: bảng tham chiếu của nhóm khác"
+---
+erDiagram
+  direction LR
+  categories {
+    int id PK
+    int parent_id FK "NULL được"
+    varchar name
+    varchar slug UK
+    varchar description
+    varchar icon
+    varchar image
+    smallint sort_order
+    tinyint is_active
+    datetime created_at
+    datetime updated_at
+  }
+  products {
+    int id PK
+    int supplier_id FK
+    int category_id FK
+    int province_id FK "→ provinces"
+    varchar name
+    varchar slug UK
+    text description
+    enum unit
+    decimal base_price
+    decimal stock_quantity
+    decimal reserved_quantity
+    decimal min_order_qty
+    date harvest_date
+    enum quality_grade
+    varchar quality_note
+    enum farming_standard
+    enum status
+    tinyint is_hidden
+    varchar hidden_reason
+    int view_count
+    datetime created_at
+    datetime updated_at
+  }
+  product_images {
+    int id PK
+    int product_id FK
+    varchar image_path
+    tinyint is_primary
+    smallint sort_order
+    datetime created_at
+  }
+  bulk_prices {
+    int id PK
+    int product_id FK "UQ(product_id, min_quantity)"
+    decimal min_quantity "UQ(product_id, min_quantity)"
+    decimal unit_price
+    datetime created_at
+    datetime updated_at
+  }
+  surplus_products {
+    int id PK
+    int product_id FK
+    decimal surplus_quantity
+    decimal remaining_quantity
+    decimal reserved_quantity
+    decimal discount_price
+    datetime start_at
+    datetime end_at
+    enum reason
+    varchar note
+    tinyint is_closed
+    datetime closed_at
+    tinyint is_hidden
+    varchar hidden_reason
+    datetime created_at
+    datetime updated_at
+  }
+  seasonal_supplies {
+    int id PK
+    int supplier_id FK
+    int category_id FK
+    int province_id FK "→ provinces"
+    varchar product_name
+    text description
+    date harvest_start
+    date harvest_end
+    decimal expected_yield
+    decimal available_quantity
+    enum unit
+    decimal expected_price
+    enum quality_grade
+    enum farming_standard
+    varchar image
+    enum status
+    int converted_product_id FK "NULL được"
+    tinyint is_hidden
+    varchar hidden_reason
+    datetime created_at
+    datetime updated_at
+  }
+  suppliers_ref["suppliers (tham chiếu, nhóm 1)"] {
+    int id PK
+  }
+  products ||--o{ bulk_prices : "product_id"
+  categories |o--o{ categories : "parent_id"
+  products ||--o{ product_images : "product_id"
+  suppliers_ref ||--o{ products : "supplier_id"
+  categories ||--o{ products : "category_id"
+  suppliers_ref ||--o{ seasonal_supplies : "supplier_id"
+  categories ||--o{ seasonal_supplies : "category_id"
+  products |o--o{ seasonal_supplies : "converted_product_id"
+  products ||--o{ surplus_products : "product_id"
+  classDef ref fill:#f5f5f5,stroke:#888,stroke-dasharray: 6 4
+  class suppliers_ref ref

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Bắp cải">
+<title>Bắp cải</title>
+<rect width="400" height="300" fill="#e9f2e4"/>
+<circle cx="330" cy="40" r="90" fill="#d6e8cf" opacity=".7"/>
+<circle cx="40" cy="270" r="70" fill="#d6e8cf" opacity=".6"/>
+<ellipse cx="200" cy="252" rx="150" ry="16" fill="#000" opacity=".08"/>
+<circle cx="200" cy="170" r="88" fill="#86c06a"/><path d="M112 170 Q140 95 200 82 Q150 120 150 175 Q150 230 200 258 Q125 245 112 170Z" fill="#6aa953"/><path d="M288 170 Q260 95 200 82 Q250 120 250 175 Q250 230 200 258 Q275 245 288 170Z" fill="#78b55e"/><ellipse cx="200" cy="165" rx="48" ry="62" fill="#b6dc95"/><path d="M200 108 L200 230" stroke="#e6f4d6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M200 160 L170 128" stroke="#e6f4d6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M200 175 L232 140" stroke="#e6f4d6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M200 195 L168 170" stroke="#e6f4d6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M200 205 L234 182" stroke="#e6f4d6" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

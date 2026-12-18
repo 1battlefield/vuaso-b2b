@@ -1,0 +1,109 @@
+---
+title: "Nhóm 3. RFQ, báo giá, thương lượng · nét đứt: bảng tham chiếu của nhóm khác"
+---
+erDiagram
+  rfq_suppliers {
+    int id PK
+    int rfq_id FK "UQ(rfq_id, supplier_id)"
+    int supplier_id FK "UQ(rfq_id, supplier_id)"
+    enum status
+    decimal match_score
+    varchar decline_reason
+    datetime invited_at
+    datetime responded_at
+  }
+  quotation_items {
+    int id PK
+    int negotiation_id FK "FK kép → negotiation_histories; UQ(negotiation_id, rfq_item_id)"
+    int rfq_id FK "FK kép → negotiation_histories, rfq_items"
+    int rfq_item_id FK "FK kép → rfq_items; UQ(negotiation_id, rfq_item_id)"
+    int product_id FK "NULL được"
+    decimal unit_price
+    decimal quantity
+  }
+  negotiation_histories {
+    int id PK "UQ(id, rfq_id)"
+    int quotation_id FK "FK kép → quotations; UQ(quotation_id, round_no)"
+    int rfq_id FK "FK kép → quotations; UQ(id, rfq_id)"
+    tinyint round_no "UQ(quotation_id, round_no)"
+    enum actor
+    enum action
+    date delivery_date
+    text message
+    int created_by FK "→ users"
+    datetime created_at
+  }
+  categories_ref["categories (tham chiếu, nhóm 2)"] {
+    int id PK
+  }
+  suppliers_ref["suppliers (tham chiếu, nhóm 1)"] {
+    int id PK
+  }
+  buyers_ref["buyers (tham chiếu, nhóm 1)"] {
+    int id PK
+  }
+  seasonal_supplies_ref["seasonal_supplies (tham chiếu, nhóm 2)"] {
+    int id PK
+  }
+  rfq_items {
+    int id PK "UQ(id, rfq_id)"
+    int rfq_id FK "UQ(id, rfq_id)"
+    int category_id FK
+    varchar product_name
+    decimal quantity
+    enum unit
+    decimal target_price
+    enum required_quality
+    enum required_farming_standard
+    varchar specification
+    decimal fulfilled_quantity
+    smallint sort_order
+  }
+  rfqs {
+    int id PK
+    varchar code UK
+    int buyer_id FK
+    varchar title
+    date needed_by
+    int delivery_province_id FK "→ provinces"
+    varchar delivery_address_line
+    datetime expires_at
+    enum send_mode
+    text note
+    enum status
+    varchar closed_reason
+    int closed_by FK "→ users; NULL được"
+    datetime closed_at
+    int source_seasonal_supply_id FK "NULL được"
+    datetime created_at
+    datetime updated_at
+  }
+  quotations {
+    int id PK "UQ(id, rfq_id)"
+    varchar code UK
+    int rfq_id FK "UQ(id, rfq_id); UQ(rfq_id, supplier_id)"
+    int supplier_id FK "UQ(rfq_id, supplier_id)"
+    enum status
+    tinyint current_round
+    datetime accepted_at
+    datetime closed_at
+    datetime created_at
+    datetime updated_at
+  }
+  products_ref["products (tham chiếu, nhóm 2)"] {
+    int id PK
+  }
+  quotations ||--o{ negotiation_histories : "(quotation_id, rfq_id)"
+  negotiation_histories ||--o{ quotation_items : "(negotiation_id, rfq_id)"
+  rfq_items ||--o{ quotation_items : "(rfq_item_id, rfq_id)"
+  products_ref |o--o{ quotation_items : "product_id"
+  rfqs ||--o{ quotations : "rfq_id"
+  suppliers_ref ||--o{ quotations : "supplier_id"
+  rfqs ||--o{ rfq_items : "rfq_id"
+  categories_ref ||--o{ rfq_items : "category_id"
+  rfqs ||--o{ rfq_suppliers : "rfq_id"
+  suppliers_ref ||--o{ rfq_suppliers : "supplier_id"
+  buyers_ref ||--o{ rfqs : "buyer_id"
+  seasonal_supplies_ref |o--o{ rfqs : "source_seasonal_supply_id"
+  classDef ref fill:#f5f5f5,stroke:#888,stroke-dasharray: 6 4
+  class buyers_ref,categories_ref,products_ref,seasonal_supplies_ref,suppliers_ref ref

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Gừng">
+<title>Gừng</title>
+<rect width="400" height="300" fill="#f3ece6"/>
+<circle cx="330" cy="40" r="90" fill="#e6d9cd" opacity=".7"/>
+<circle cx="40" cy="270" r="70" fill="#e6d9cd" opacity=".6"/>
+<ellipse cx="200" cy="252" rx="150" ry="16" fill="#000" opacity=".08"/>
+<path d="M95 200 C 90 170 120 160 140 168 C 140 140 165 125 180 145 C 195 120 230 118 236 145 C 260 135 290 150 282 175 C 310 180 315 215 285 222 C 260 240 220 232 200 226 C 170 236 120 238 95 200Z" fill="#d9b06b"/><path d="M120 200 q30 -8 60 4 M200 205 q30 -12 60 0 M160 160 q6 14 2 30 M228 150 q4 16 -2 30" stroke="#b88a45" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="182" rx="18" ry="7" fill="#ead09c"/><ellipse cx="250" cy="170" rx="16" ry="6" fill="#ead09c"/>
+</svg>

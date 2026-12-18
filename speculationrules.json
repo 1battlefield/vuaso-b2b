@@ -1,0 +1,16 @@
+{
+  "prefetch": [{
+    "where": { "and": [
+      { "href_matches": "*" },
+      { "not": { "href_matches": "assets/*" } },
+      { "not": { "href_matches": "uploads/*" } },
+      { "not": { "href_matches": "auth/logout.php" } },
+      { "not": { "href_matches": { "pathname": "*invoice.php" } } },
+      { "not": { "href_matches": { "pathname": "*.(pdf|zip|rar|7z|csv|xls|xlsx|doc|docx|png|jpg|jpeg|gif|webp|svg|ico|mp3|mp4)" } } },
+      { "not": { "href_matches": { "pathname": "*", "search": "action=*" } } },
+      { "not": { "href_matches": { "pathname": "*", "search": "*&action=*" } } },
+      { "not": { "selector_matches": "form a, a[download], a[target=_blank], a[rel~=nofollow]" } }
+    ]},
+    "eagerness": "moderate"
+  }]
+}

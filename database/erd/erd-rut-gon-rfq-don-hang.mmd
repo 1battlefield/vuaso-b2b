@@ -1,0 +1,71 @@
+---
+title: "Sơ đồ rút gọn: RFQ → báo giá → vòng thương lượng → dòng báo giá → đơn hàng (chỉ hiện cột liên quan)"
+---
+erDiagram
+  direction TB
+  rfqs {
+    int id PK
+    varchar code UK
+    enum status
+    datetime expires_at
+  }
+  rfq_items {
+    int id PK "UQ(id, rfq_id)"
+    int rfq_id FK "UQ(id, rfq_id)"
+    varchar product_name
+    decimal quantity
+    decimal fulfilled_quantity
+  }
+  quotations {
+    int id PK "UQ(id, rfq_id)"
+    int rfq_id FK "UQ(id, rfq_id); UQ(rfq_id, supplier_id)"
+    int supplier_id FK "→ suppliers; UQ(rfq_id, supplier_id)"
+    enum status
+    tinyint current_round
+  }
+  negotiation_histories {
+    int id PK "UQ(id, rfq_id)"
+    int quotation_id FK "FK kép → quotations; UQ(quotation_id, round_no)"
+    int rfq_id FK "FK kép → quotations; UQ(id, rfq_id)"
+    tinyint round_no "UQ(quotation_id, round_no)"
+    enum actor
+    enum action
+  }
+  quotation_items {
+    int id PK
+    int negotiation_id FK "FK kép → negotiation_histories; UQ(negotiation_id, rfq_item_id)"
+    int rfq_id FK "FK kép → negotiation_histories, rfq_items"
+    int rfq_item_id FK "FK kép → rfq_items; UQ(negotiation_id, rfq_item_id)"
+    int product_id FK "→ products; NULL được"
+    decimal quantity
+    decimal unit_price
+  }
+  order_details {
+    int id PK
+    int order_id FK
+    int quotation_item_id FK "NULL được"
+    int product_id FK "NULL được"
+    decimal quantity
+    decimal unit_price
+    enum price_type
+  }
+  orders {
+    int id PK
+    int quotation_id FK, UK "NULL được"
+    enum source
+    enum status
+  }
+  products {
+    int id PK
+    decimal stock_quantity
+    decimal reserved_quantity
+  }
+  quotations ||--o{ negotiation_histories : "(quotation_id, rfq_id)"
+  orders ||--o{ order_details : "order_id"
+  products |o--o{ order_details : "product_id"
+  quotation_items |o--o{ order_details : "quotation_item_id"
+  quotations |o--o| orders : "quotation_id"
+  negotiation_histories ||--o{ quotation_items : "(negotiation_id, rfq_id)"
+  rfq_items ||--o{ quotation_items : "(rfq_item_id, rfq_id)"
+  rfqs ||--o{ quotations : "rfq_id"
+  rfqs ||--o{ rfq_items : "rfq_id"

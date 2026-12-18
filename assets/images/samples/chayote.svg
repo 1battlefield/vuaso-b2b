@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Su su">
+<title>Su su</title>
+<rect width="400" height="300" fill="#e9f2e4"/>
+<circle cx="330" cy="40" r="90" fill="#d6e8cf" opacity=".7"/>
+<circle cx="40" cy="270" r="70" fill="#d6e8cf" opacity=".6"/>
+<ellipse cx="200" cy="252" rx="150" ry="16" fill="#000" opacity=".08"/>
+<g transform="translate(155 175) rotate(-15) scale(1.05)"><path d="M0 -62 C 30 -62 52 -20 50 15 C 48 50 25 62 0 62 C -25 62 -48 50 -50 15 C -52 -20 -30 -62 0 -62Z" fill="#b5d77a"/><path d="M0 -60 C -14 -20 -16 30 -6 60 M0 -60 C 16 -20 18 30 8 60 M0 -60 C -32 -20 -40 30 -30 52 M0 -60 C 32 -20 40 30 30 52" stroke="#93ba58" stroke-width="3" fill="none"/><ellipse cx="-18" cy="-20" rx="10" ry="18" fill="#d3e9a6" opacity=".7"/></g><g transform="translate(250 180) rotate(18) scale(0.95)"><path d="M0 -62 C 30 -62 52 -20 50 15 C 48 50 25 62 0 62 C -25 62 -48 50 -50 15 C -52 -20 -30 -62 0 -62Z" fill="#b5d77a"/><path d="M0 -60 C -14 -20 -16 30 -6 60 M0 -60 C 16 -20 18 30 8 60 M0 -60 C -32 -20 -40 30 -30 52 M0 -60 C 32 -20 40 30 30 52" stroke="#93ba58" stroke-width="3" fill="none"/><ellipse cx="-18" cy="-20" rx="10" ry="18" fill="#d3e9a6" opacity=".7"/></g>
+</svg>

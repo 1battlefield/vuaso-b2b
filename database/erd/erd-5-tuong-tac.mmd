@@ -1,0 +1,79 @@
+---
+title: "Nhóm 5. Tương tác: đánh giá, yêu thích, bình luận, tin nhắn, thông báo · nét đứt: bảng tham chiếu của nhóm khác"
+---
+erDiagram
+  direction LR
+  reviews {
+    int id PK
+    int order_id FK, UK
+    tinyint rating
+    varchar comment
+    tinyint is_hidden
+    varchar hidden_reason
+    datetime created_at
+    datetime updated_at
+  }
+  favorites {
+    int id PK
+    int buyer_id FK "UQ(buyer_id, product_id); UQ(buyer_id, supplier_id)"
+    int product_id FK "NULL được; UQ(buyer_id, product_id)"
+    int supplier_id FK "NULL được; UQ(buyer_id, supplier_id)"
+    datetime created_at
+  }
+  comments {
+    int id PK
+    int product_id FK
+    int user_id FK
+    int parent_id FK "NULL được"
+    varchar content
+    tinyint is_hidden
+    datetime created_at
+    datetime updated_at
+  }
+  messages {
+    int id PK
+    int sender_id FK
+    int receiver_id FK
+    varchar content
+    tinyint is_read
+    datetime read_at
+    datetime created_at
+  }
+  notifications {
+    int id PK
+    int user_id FK
+    varchar type
+    varchar title
+    varchar content
+    varchar link
+    tinyint is_read
+    datetime read_at
+    datetime created_at
+  }
+  buyers_ref["buyers (tham chiếu, nhóm 1)"] {
+    int id PK
+  }
+  orders_ref["orders (tham chiếu, nhóm 4)"] {
+    int id PK
+  }
+  products_ref["products (tham chiếu, nhóm 2)"] {
+    int id PK
+  }
+  suppliers_ref["suppliers (tham chiếu, nhóm 1)"] {
+    int id PK
+  }
+  users_ref["users (tham chiếu, nhóm 1)"] {
+    int id PK
+  }
+  products_ref ||--o{ comments : "product_id"
+  users_ref ||--o{ comments : "user_id"
+  comments |o--o{ comments : "parent_id"
+  buyers_ref ||--o{ favorites : "buyer_id"
+  products_ref |o--o{ favorites : "product_id"
+  suppliers_ref |o--o{ favorites : "supplier_id"
+  users_ref ||--o{ messages : "sender_id"
+  users_ref ||--o{ messages : "receiver_id"
+  users_ref ||--o{ notifications : "user_id"
+  orders_ref ||--o| reviews : "order_id"
+  classDef ref fill:#f5f5f5,stroke:#888,stroke-dasharray: 6 4
+  class buyers_ref,orders_ref,products_ref,suppliers_ref,users_ref ref

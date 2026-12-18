@@ -1,0 +1,8 @@
+config/config.local.php
+storage/installed.lock
+storage/install-code.txt
+storage/sessions/*
+storage/logs/*
+uploads/*/*
+!uploads/*/index.html
+!uploads/.htaccess

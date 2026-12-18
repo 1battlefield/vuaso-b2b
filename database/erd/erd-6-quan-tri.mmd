@@ -1,0 +1,38 @@
+---
+title: "Nhóm 6. Quản trị: nhật ký hoạt động, nội dung trang · nét đứt: bảng tham chiếu của nhóm khác"
+---
+erDiagram
+  direction LR
+  activity_logs {
+    int id PK
+    int user_id FK "NULL được"
+    varchar action
+    varchar entity_type
+    int entity_id
+    varchar description
+    varchar ip_address
+    varchar user_agent
+    datetime created_at
+  }
+  site_contents {
+    int id PK
+    enum section
+    varchar title
+    text content
+    varchar image
+    varchar icon
+    varchar link_url
+    varchar link_text
+    smallint sort_order
+    tinyint is_active
+    int updated_by FK "NULL được"
+    datetime created_at
+    datetime updated_at
+  }
+  users_ref["users (tham chiếu, nhóm 1)"] {
+    int id PK
+  }
+  users_ref |o--o{ activity_logs : "user_id"
+  users_ref |o--o{ site_contents : "updated_by"
+  classDef ref fill:#f5f5f5,stroke:#888,stroke-dasharray: 6 4
+  class users_ref ref

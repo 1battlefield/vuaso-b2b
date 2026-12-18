@@ -1,0 +1,138 @@
+---
+title: "Nhóm 4. Giỏ hàng, đơn hàng, thanh toán, hóa đơn · nét đứt: bảng tham chiếu của nhóm khác"
+---
+erDiagram
+  direction LR
+  carts {
+    int id PK
+    int buyer_id FK, UK
+    datetime created_at
+    datetime updated_at
+  }
+  cart_items {
+    int id PK
+    int cart_id FK "UQ(cart_id, product_id)"
+    int product_id FK "UQ(cart_id, product_id)"
+    decimal quantity
+    decimal added_unit_price
+    datetime created_at
+    datetime updated_at
+  }
+  orders {
+    int id PK
+    varchar code UK
+    int buyer_id FK
+    int supplier_id FK
+    enum source
+    int quotation_id FK, UK "NULL được"
+    enum status
+    enum payment_method
+    enum payment_status
+    varchar receiver_name
+    varchar receiver_phone
+    int delivery_province_id FK "→ provinces"
+    varchar delivery_address_line
+    decimal total_amount
+    varchar buyer_note
+    varchar cancel_reason
+    int cancelled_by FK "→ users; NULL được"
+    datetime confirmed_at
+    datetime shipped_at
+    datetime completed_at
+    datetime cancelled_at
+    datetime created_at
+    datetime updated_at
+  }
+  order_details {
+    int id PK
+    int order_id FK
+    int product_id FK "NULL được"
+    int category_id FK "NULL được"
+    int quotation_item_id FK "NULL được"
+    int surplus_id FK "NULL được"
+    varchar product_name
+    enum unit
+    decimal quantity
+    decimal unit_price
+    enum price_type
+    decimal line_total
+    tinyint stock_deducted
+  }
+  order_status_histories {
+    int id PK
+    int order_id FK
+    enum from_status
+    enum to_status
+    int changed_by FK "→ users; NULL được"
+    varchar note
+    datetime created_at
+  }
+  payments {
+    int id PK "UQ(id, order_id)"
+    int order_id FK "UQ(id, order_id)"
+    enum method
+    decimal amount
+    enum status
+    varchar transaction_code UK
+    varchar bank_reference
+    datetime paid_at
+    int verified_by FK "→ users; NULL được"
+    datetime verified_at
+    varchar note
+    datetime created_at
+    datetime updated_at
+  }
+  invoices {
+    int id PK
+    varchar invoice_no UK
+    int order_id FK, UK "FK kép → payments"
+    int payment_id FK, UK "FK kép → payments"
+    decimal amount
+    varchar seller_name
+    varchar seller_tax_code
+    varchar seller_address
+    varchar buyer_name
+    varchar buyer_tax_code
+    varchar buyer_address
+    enum status
+    datetime issued_at
+    datetime voided_at
+  }
+  buyers_ref["buyers (tham chiếu, nhóm 1)"] {
+    int id PK
+  }
+  categories_ref["categories (tham chiếu, nhóm 2)"] {
+    int id PK
+  }
+  products_ref["products (tham chiếu, nhóm 2)"] {
+    int id PK
+  }
+  quotation_items_ref["quotation_items (tham chiếu, nhóm 3)"] {
+    int id PK
+  }
+  quotations_ref["quotations (tham chiếu, nhóm 3)"] {
+    int id PK
+  }
+  suppliers_ref["suppliers (tham chiếu, nhóm 1)"] {
+    int id PK
+  }
+  surplus_products_ref["surplus_products (tham chiếu, nhóm 2)"] {
+    int id PK
+  }
+  carts ||--o{ cart_items : "cart_id"
+  products_ref ||--o{ cart_items : "product_id"
+  buyers_ref ||--o| carts : "buyer_id"
+  orders ||--o| invoices : "order_id"
+  payments ||--o| invoices : "(payment_id, order_id)"
+  orders ||--o{ order_details : "order_id"
+  products_ref |o--o{ order_details : "product_id"
+  categories_ref |o--o{ order_details : "category_id"
+  quotation_items_ref |o--o{ order_details : "quotation_item_id"
+  surplus_products_ref |o--o{ order_details : "surplus_id"
+  orders ||--o{ order_status_histories : "order_id"
+  buyers_ref ||--o{ orders : "buyer_id"
+  suppliers_ref ||--o{ orders : "supplier_id"
+  quotations_ref |o--o| orders : "quotation_id"
+  orders ||--o{ payments : "order_id"
+  classDef ref fill:#f5f5f5,stroke:#888,stroke-dasharray: 6 4
+  class buyers_ref,categories_ref,products_ref,quotation_items_ref,quotations_ref,suppliers_ref,surplus_products_ref ref

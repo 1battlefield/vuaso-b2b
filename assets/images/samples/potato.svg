@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Khoai tây">
+<title>Khoai tây</title>
+<rect width="400" height="300" fill="#e9f2e4"/>
+<circle cx="330" cy="40" r="90" fill="#d6e8cf" opacity=".7"/>
+<circle cx="40" cy="270" r="70" fill="#d6e8cf" opacity=".6"/>
+<ellipse cx="200" cy="252" rx="150" ry="16" fill="#000" opacity=".08"/>
+<ellipse cx="150" cy="190" rx="68" ry="48" fill="#c9a26b" transform="rotate(-12 150 190)"/><ellipse cx="126.2" cy="170.8" rx="20.4" ry="8.64" fill="#dfc192" transform="rotate(-12 150 190)"/><circle cx="129.6" cy="199.6" r="2.6" fill="#8d6a3c"/><circle cx="167.0" cy="185.2" r="2.6" fill="#8d6a3c"/><circle cx="177.2" cy="206.8" r="2.6" fill="#8d6a3c"/><circle cx="146.6" cy="211.6" r="2.6" fill="#8d6a3c"/><ellipse cx="255" cy="195" rx="60" ry="42" fill="#c9a26b" transform="rotate(16 255 195)"/><ellipse cx="234.0" cy="178.2" rx="18.0" ry="7.56" fill="#dfc192" transform="rotate(16 255 195)"/><circle cx="237.0" cy="203.4" r="2.6" fill="#8d6a3c"/><circle cx="270.0" cy="190.8" r="2.6" fill="#8d6a3c"/><circle cx="279.0" cy="209.7" r="2.6" fill="#8d6a3c"/><circle cx="252.0" cy="213.9" r="2.6" fill="#8d6a3c"/><ellipse cx="205" cy="150" rx="52" ry="38" fill="#c9a26b" transform="rotate(5 205 150)"/><ellipse cx="186.8" cy="134.8" rx="15.6" ry="6.84" fill="#dfc192" transform="rotate(5 205 150)"/><circle cx="189.4" cy="157.6" r="2.6" fill="#8d6a3c"/><circle cx="218.0" cy="146.2" r="2.6" fill="#8d6a3c"/><circle cx="225.8" cy="163.3" r="2.6" fill="#8d6a3c"/><circle cx="202.4" cy="167.1" r="2.6" fill="#8d6a3c"/>
+</svg>

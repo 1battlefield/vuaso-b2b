@@ -1,0 +1,65 @@
+# =====================================================================
+#  VựaSố – cấu hình Apache dùng chung cho XAMPP và hosting
+#  File: .htaccess (thư mục gốc của website)
+#
+#  Không dùng php_value/php_flag hay Options: nhiều hosting (InfinityFree,
+#  cPanel suEXEC) báo lỗi 500 với các lệnh này. Thiết lập PHP nằm trong
+#  includes/app.php. Header bảo mật được gửi bằng PHP.
+# =====================================================================
+
+DirectoryIndex index.php index.html
+
+# Chặn tải trực tiếp file cấu hình, dữ liệu, nhật ký, tài liệu và file ẩn
+<FilesMatch "(^\.|\.(?i:sql|log|md|lock|ini|sh|bak|dist|sample\.php|local\.php)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Tự chuyển http sang https: chỉ bật SAU KHI hosting đã cấp SSL (trang https:// mở được).
+# Bỏ dấu # ở 6 dòng dưới. Cách khác không cần sửa file này: đặt 'force_https' => true
+# trong config/config.local.php. Hai điều kiện X-Forwarded-Proto và HTTPS cùng đúng mới
+# chuyển, để không bị lặp chuyển hướng ở hosting có proxy phía trước (như InfinityFree).
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# ---------------------------------------------------------------------
+# Bộ nhớ đệm của trình duyệt cho file tĩnh: 30 ngày. Sửa CSS/JS vẫn thấy ngay vì asset() thêm
+# ?v=<thời điểm sửa file> vào URL. Chỉ áp cho file tĩnh: trang .php giữ nguyên header của PHP
+# (no-store, không lưu đệm). Mọi khối đều bọc <IfModule>: hosting thiếu module thì bỏ qua, không lỗi 500.
+# ---------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType text/javascript "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(?i:css|js|woff2|svg|png|jpe?g|webp)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+# Luật tải trước trang (speculationrules.json, header Speculation-Rules gửi ở includes/layout/header.php)
+# phải có đúng kiểu MIME này thì trình duyệt mới nhận
+<IfModule mod_mime.c>
+    AddType application/speculationrules+json .json
+</IfModule>
+
+# Nén khi gửi (nếu hosting có mod_deflate)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>

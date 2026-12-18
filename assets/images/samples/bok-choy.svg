@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Cải ngọt">
+<title>Cải ngọt</title>
+<rect width="400" height="300" fill="#e9f2e4"/>
+<circle cx="330" cy="40" r="90" fill="#d6e8cf" opacity=".7"/>
+<circle cx="40" cy="270" r="70" fill="#d6e8cf" opacity=".6"/>
+<ellipse cx="200" cy="252" rx="150" ry="16" fill="#000" opacity=".08"/>
+<g transform="rotate(-22 170 240)"><path d="M159 240 L161 160 L179 160 L181 240 Z" fill="#e8f2d9"/><path d="M170 175 C 125 160 122 80 170 55 C 218 80 215 160 170 175Z" fill="#3f8a3c"/><path d="M170 175 L170 70" stroke="#d7ebc3" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(22 230 240)"><path d="M219 240 L221 160 L239 160 L241 240 Z" fill="#e8f2d9"/><path d="M230 175 C 185 160 182 80 230 55 C 278 80 275 160 230 175Z" fill="#3f8a3c"/><path d="M230 175 L230 70" stroke="#d7ebc3" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(-8 185 240)"><path d="M174 240 L176 160 L194 160 L196 240 Z" fill="#e8f2d9"/><path d="M185 175 C 140 160 137 80 185 55 C 233 80 230 160 185 175Z" fill="#4f9e46"/><path d="M185 175 L185 70" stroke="#d7ebc3" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(8 215 240)"><path d="M204 240 L206 160 L224 160 L226 240 Z" fill="#e8f2d9"/><path d="M215 175 C 170 160 167 80 215 55 C 263 80 260 160 215 175Z" fill="#4f9e46"/><path d="M215 175 L215 70" stroke="#d7ebc3" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(0 200 240)"><path d="M189 240 L191 160 L209 160 L211 240 Z" fill="#e8f2d9"/><path d="M200 175 C 155 160 152 80 200 55 C 248 80 245 160 200 175Z" fill="#5fae52"/><path d="M200 175 L200 70" stroke="#d7ebc3" stroke-width="4" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Ớt chuông">
+<title>Ớt chuông</title>
+<rect width="400" height="300" fill="#e9f2e4"/>
+<circle cx="330" cy="40" r="90" fill="#d6e8cf" opacity=".7"/>
+<circle cx="40" cy="270" r="70" fill="#d6e8cf" opacity=".6"/>
+<ellipse cx="200" cy="252" rx="150" ry="16" fill="#000" opacity=".08"/>
+<path d="M135 120 C 185 110 197 170 185 210 C 175 242 147 236 135 224 C 123 236 95 242 85 210 C 73 170 85 110 135 120Z" fill="#d93a2b"/><path d="M135 124 C 127 170 129 200 135 224" stroke="#a82a1f" stroke-width="3" fill="none"/><ellipse cx="111" cy="155" rx="9" ry="20" fill="#fff" opacity=".25"/><path d="M135 120 q-2 -18 12 -24" stroke="#3d7d33" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M265 125 C 315 115 327 175 315 215 C 305 247 277 241 265 229 C 253 241 225 247 215 215 C 203 175 215 115 265 125Z" fill="#f2c12e"/><path d="M265 129 C 257 175 259 205 265 229" stroke="#cf9d14" stroke-width="3" fill="none"/><ellipse cx="241" cy="160" rx="9" ry="20" fill="#fff" opacity=".25"/><path d="M265 125 q-2 -18 12 -24" stroke="#3d7d33" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M200 90 C 250 80 262 140 250 180 C 240 212 212 206 200 194 C 188 206 160 212 150 180 C 138 140 150 80 200 90Z" fill="#4a9a3e"/><path d="M200 94 C 192 140 194 170 200 194" stroke="#357a2c" stroke-width="3" fill="none"/><ellipse cx="176" cy="125" rx="9" ry="20" fill="#fff" opacity=".25"/><path d="M200 90 q-2 -18 12 -24" stroke="#3d7d33" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>

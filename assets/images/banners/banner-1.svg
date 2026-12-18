@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Thùng nông sản xếp chồng tại vựa">
+  <rect width="480" height="320" fill="#F0F6EE"/>
+  <rect x="0" y="252" width="480" height="68" fill="#E3EFE1"/>
+  <g fill="#1E5A3A">
+    <rect x="70" y="170" width="150" height="82" rx="6"/>
+    <rect x="236" y="170" width="150" height="82" rx="6"/>
+    <rect x="150" y="96" width="150" height="74" rx="6"/>
+  </g>
+  <g stroke="#F0F6EE" stroke-width="5" stroke-linecap="round" opacity=".55">
+    <path d="M86 200h118M86 222h118M252 200h118M252 222h118M166 124h118M166 146h118"/>
+  </g>
+  <g fill="#E0A526">
+    <circle cx="110" cy="160" r="18"/><circle cx="146" cy="158" r="16"/><circle cx="182" cy="161" r="17"/>
+  </g>
+  <g fill="#7FB069">
+    <circle cx="270" cy="160" r="17"/><circle cx="306" cy="157" r="18"/><circle cx="344" cy="160" r="16"/>
+  </g>
+  <g fill="#C8553D"><circle cx="196" cy="86" r="15"/><circle cx="228" cy="82" r="16"/><circle cx="260" cy="86" r="15"/></g>
+</svg>

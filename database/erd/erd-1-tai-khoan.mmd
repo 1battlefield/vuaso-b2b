@@ -1,0 +1,95 @@
+---
+title: "Nhóm 1. Tài khoản và địa lý"
+---
+erDiagram
+  roles {
+    int id PK
+    varchar code UK
+    varchar name
+  }
+  provinces {
+    int id PK
+    varchar name UK
+    enum type
+    enum region
+    smallint sort_order
+  }
+  users {
+    int id PK
+    int role_id FK
+    varchar email UK
+    varchar password_hash
+    varchar full_name
+    varchar phone
+    varchar avatar
+    enum status
+    varchar lock_reason
+    tinyint failed_login_count
+    datetime login_locked_until
+    datetime last_login_at
+    datetime created_at
+    datetime updated_at
+  }
+  suppliers {
+    int id PK
+    int user_id FK, UK
+    enum supplier_type
+    varchar business_name
+    varchar slug UK
+    varchar tax_code
+    int province_id FK
+    varchar address_line
+    decimal farm_area
+    text description
+    varchar logo
+    varchar cover_image
+    varchar contact_name
+    varchar contact_phone
+    varchar contact_email
+    varchar bank_name
+    varchar bank_account_number
+    varchar bank_account_holder
+    enum approval_status
+    varchar rejection_reason
+    int reviewed_by FK "NULL được"
+    datetime reviewed_at
+    decimal rating_avg
+    int rating_count
+    datetime created_at
+    datetime updated_at
+  }
+  buyers {
+    int id PK
+    int user_id FK, UK
+    enum business_type
+    varchar business_name
+    varchar tax_code
+    int province_id FK
+    varchar address_line
+    varchar contact_name
+    varchar contact_phone
+    text description
+    varchar logo
+    datetime created_at
+    datetime updated_at
+  }
+  buyer_addresses {
+    int id PK
+    int buyer_id FK
+    varchar label
+    varchar receiver_name
+    varchar receiver_phone
+    int province_id FK
+    varchar address_line
+    tinyint is_default
+    datetime created_at
+    datetime updated_at
+  }
+  buyers ||--o{ buyer_addresses : "buyer_id"
+  provinces ||--o{ buyer_addresses : "province_id"
+  users ||--o| buyers : "user_id"
+  provinces ||--o{ buyers : "province_id"
+  users ||--o| suppliers : "user_id"
+  provinces ||--o{ suppliers : "province_id"
+  users |o--o{ suppliers : "reviewed_by"
+  roles ||--o{ users : "role_id"
